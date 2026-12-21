@@ -26,8 +26,11 @@ namespace IranJob.Modules.EmployerProfile.Domain.Entities
         public string? PostalCode { get; private set; }
         public string? ContactEmail { get; private set; }
         public string? ContactPhone { get; private set; }
-        public DateTimeOffset CreatedAt { get; private set; }
-        public DateTimeOffset? UpdatedAt { get; private set; }
+
+        // Explicitly hide base Entity.DateTime members with DateTimeOffset for
+        // higher precision in profile audit timestamps.
+        public new DateTimeOffset CreatedAt { get; private set; }
+        public new DateTimeOffset? UpdatedAt { get; private set; }
 
         private EmployerProfile()
         {
@@ -98,7 +101,8 @@ namespace IranJob.Modules.EmployerProfile.Domain.Entities
                 PostalCode = postalCode?.Trim(),
                 ContactEmail = contactEmail?.Trim(),
                 ContactPhone = contactPhone?.Trim(),
-                CreatedAt = DateTimeOffset.UtcNow
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow
             };
 
             return profile;

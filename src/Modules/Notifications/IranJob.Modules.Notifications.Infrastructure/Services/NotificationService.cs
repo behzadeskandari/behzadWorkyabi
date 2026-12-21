@@ -32,7 +32,7 @@ public sealed class NotificationService(
         if (recipientUserId == Guid.Empty)
             throw new UnauthorizedAccessException("Recipient user id is required.");
 
-        await ValidateBoundsAsync(page, pageSize);
+        ValidateBoundsAsync(page, pageSize);
 
         var baseQuery = dbContext.Notifications
             .AsNoTracking()
@@ -145,7 +145,7 @@ public sealed class NotificationService(
         return notification.Id;
     }
 
-    private static async Task ValidateBoundsAsync(int page, int pageSize)
+    private static void ValidateBoundsAsync(int page, int pageSize)
     {
         if (page < 1)
             throw new ArgumentOutOfRangeException(nameof(page), "Page must be a positive 1-based index.");

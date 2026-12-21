@@ -11,9 +11,8 @@ namespace IranJob.Modules.Payments.Infrastructure.Services;
 /// table. Updates are optimistic-concurrency-protected via RowVersion and
 /// wrapped in a transaction. Secrets are never stored or returned.
 /// </summary>
-public sealed class SettingsService(PaymentDbContext dbContext, ILockService lockService) : ISettingsService
+public sealed class SettingsService(PaymentDbContext dbContext, ILockService _lockService) : ISettingsService
 {
-    private static readonly string ConcurrentUpdateMessage = "Another update is in progress for these settings. Please retry.";
 
     public async Task<Dictionary<string, string>> GetAllAsync(CancellationToken cancellationToken)
     {

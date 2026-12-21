@@ -103,7 +103,7 @@ public sealed class CandidateProfileController(
         ProfileCompletionResponse? profile,
         ResumeCompletionResponse? resume)
     {
-        var hasRequiredProfile = profile?.HasProfile == true && string.IsNullOrEmpty(profile.MissingFields.FirstOrDefault());
+        var hasRequiredProfile = profile?.HasProfile == true && string.IsNullOrEmpty(profile?.MissingFields.FirstOrDefault());
         var hasProfile = profile?.HasProfile == true;
         var hasRecommendedResume = resume?.IsShared == true;
 

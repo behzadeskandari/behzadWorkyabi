@@ -294,7 +294,7 @@ Description: "دسته‌بندی شغل‌های طراحی"
             INSERT INTO candidates.CandidateProfiles (Id, UserId, Headline, Biography, City, Province, CreatedAt, UpdatedAt)
             VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
             """,
-            profileId, userId, headline, null, "تهران", "تهران", DateTimeOffset.UtcNow, DateTimeOffset.UtcNow);
+            profileId, userId, headline, (object?)null, "تهران", "تهران", DateTimeOffset.UtcNow, DateTimeOffset.UtcNow);
         logger.LogInformation("Created dev candidate profile for user {UserId} ({Headline})", userId, headline);
     }
 

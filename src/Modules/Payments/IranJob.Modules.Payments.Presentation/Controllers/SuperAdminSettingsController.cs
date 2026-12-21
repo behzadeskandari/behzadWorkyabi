@@ -19,7 +19,7 @@ namespace IranJob.Modules.Payments.Presentation.Controllers;
 [Route("api/v{version:apiVersion}/super-admin/settings")]
 [Authorize(Policy = PolicyNames.SuperAdminOnly)]
 public sealed class SuperAdminSettingsController(
-    PaymentDbContext dbContext,
+    PaymentDbContext _dbContext,
     ISettingsService settingsService) : ControllerBase
 {
     [HttpGet]

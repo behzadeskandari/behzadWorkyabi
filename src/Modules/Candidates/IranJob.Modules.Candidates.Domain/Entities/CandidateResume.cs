@@ -26,8 +26,10 @@ public sealed class CandidateResume : Entity
     public long? CvFileSizeBytes { get; private set; }
     public DateTimeOffset? CvUploadedAt { get; private set; }
 
-    public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
-    public DateTimeOffset UpdatedAt { get; private set; } = DateTimeOffset.UtcNow;
+    // Explicitly hide base Entity.DateTime members with DateTimeOffset for
+    // higher precision in resume audit timestamps.
+    public new DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
+    public new DateTimeOffset UpdatedAt { get; private set; } = DateTimeOffset.UtcNow;
 
     private readonly List<ResumeWorkExperience> _workExperiences = new();
     private readonly List<ResumeEducation> _educations = new();
@@ -56,7 +58,9 @@ public sealed class CandidateResume : Entity
         {
             Id = Guid.NewGuid(),
             UserId = userId,
-            ProfessionalSummary = TrimToNull(professionalSummary)
+            ProfessionalSummary = TrimToNull(professionalSummary),
+            CreatedAt = DateTimeOffset.UtcNow,
+            UpdatedAt = DateTimeOffset.UtcNow
         };
     }
 

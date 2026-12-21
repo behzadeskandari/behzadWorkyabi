@@ -27,6 +27,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using IranJob.SharedKernel.Logs;
 
 var builder = WebApplication.CreateBuilder(args);
 ProductionConfigurationValidator.Validate(builder.Configuration, builder.Environment.EnvironmentName);
@@ -54,6 +55,8 @@ builder.Services.AddJobPostingsModule(builder.Configuration);
 builder.Services.AddPaymentsModule(builder.Configuration);
 builder.Services.AddNotificationsModule(builder.Configuration);
 builder.Services.AddMessagesModule(builder.Configuration);
+
+builder.Services.AddSingleton<IAuditLogService, AuditLogService>();
 
 var rateOptions = builder.Configuration.GetSection(IranJob.Modules.Identity.Infrastructure.Configuration.RateLimitingOptions.SectionName).Get<IranJob.Modules.Identity.Infrastructure.Configuration.RateLimitingOptions>()
     ?? new IranJob.Modules.Identity.Infrastructure.Configuration.RateLimitingOptions();
@@ -83,7 +86,8 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(EmployerJobsController).Assembly)
         .AddApplicationPart(typeof(PaymentController).Assembly)
     .AddApplicationPart(typeof(IranJob.Modules.Notifications.Presentation.Controllers.NotificationsController).Assembly)
-    .AddApplicationPart(typeof(MessagesController).Assembly);
+    .AddApplicationPart(typeof(MessagesController).Assembly)
+    .AddApplicationPart(typeof(AuditLogController).Assembly);
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services

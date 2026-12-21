@@ -266,7 +266,8 @@ public sealed class JobApplicationService(
             .SingleOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException("Application was not found.");
         var candidateProfile = await candidateDbContext.CandidateProfiles.AsNoTracking()
-            .FirstOrDefaultAsync(profile => profile.Id == application.CandidateProfileId, cancellationToken);
+            .FirstOrDefaultAsync(profile => profile.Id == application.CandidateProfileId, cancellationToken)
+            ?? throw new NotFoundException("Candidate profile was not found.");
         var resume = await candidateDbContext.CandidateResumes.AsNoTracking()
             .Include(r => r.WorkExperiences)
             .Include(r => r.Educations)
