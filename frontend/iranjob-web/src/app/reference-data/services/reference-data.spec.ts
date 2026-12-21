@@ -62,9 +62,16 @@ describe('Reference data services and selectors', () => {
     httpMock.expectOne('http://localhost:5158/api/v1/skills').flush('unavailable', { status: 503, statusText: 'Unavailable' });
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('Unable to load skills.');
+    const alert = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement | null;
+    expect(alert?.textContent).toContain('بارگذاری مهارت‌ها انجام نشد.');
+    expect(alert?.textContent).toContain('تلاش دوباره');
     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('select').disabled).toBeTrue();
+
+    const searchInput = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement | null;
+    expect(searchInput).not.toBeNull();
+    expect(searchInput?.disabled).toBeTrue();
+    expect(fixture.nativeElement.querySelectorAll('input[type="checkbox"]').length).toBe(0);
+    expect(fixture.nativeElement.querySelector('select')).toBeNull();
   });
 
   it('loads provinces and cities in order from the selected location parents', () => {

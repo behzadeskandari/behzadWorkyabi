@@ -13,6 +13,14 @@ dist/
 coverage/
 *.log
 
+## Local secrets / browser-profile artifacts (never commit)
+.phase7-live-helper/
+**/.phase7-live-helper/
+**/edge-profile/
+**/Login Data*
+**/Cookies*
+**/Local State
+
 ## Angular
 frontend/iranjob-web/.angular/
 frontend/iranjob-web/dist/

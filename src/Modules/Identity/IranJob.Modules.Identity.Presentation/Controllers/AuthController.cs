@@ -36,7 +36,7 @@ public sealed class AuthController(
                 request.Email,
                 request.PhoneNumber,
                 request.Password,
-                "SuperAdmin"),//
+                request.Role),
             cancellationToken);
 
         return NoContent();
